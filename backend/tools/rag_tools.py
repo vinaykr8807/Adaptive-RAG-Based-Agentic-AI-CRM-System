@@ -4,7 +4,7 @@ import numpy as np
 import os
 from sentence_transformers import SentenceTransformer
 
-KB_DIR = "/home/vinay/Downloads/archive/backend/models/faiss"
+KB_DIR = "/home/vinay/Downloads/archive/backend/models/NEW FAISS"
 MODEL_NAME = 'all-MiniLM-L6-v2'
 
 class SupportKnowledgeBase:
@@ -25,7 +25,7 @@ class SupportKnowledgeBase:
         with open(self.docs_path, "rb") as f:
             self.documents = pickle.load(f)
             
-    def search(self, query: str, top_k: int = 3):
+    def search(self, query: str, top_k: int = 5):
         """Perform semantic search on the KB and return top documents."""
         query_vector = self.model.encode([query])
         distances, indices = self.index.search(np.array(query_vector).astype('float32'), top_k)
@@ -33,9 +33,18 @@ class SupportKnowledgeBase:
         results = []
         for i, idx in enumerate(indices[0]):
             if idx != -1:  # Ensure a valid index was found
+                # Extract text and metadata from the document dictionary
+                doc = self.documents[idx]
+                if isinstance(doc, dict):
+                    text = doc.get("text", "")
+                    meta = doc.get("metadata", {})
+                    content_str = f"[{meta.get('source', 'System')}]: {text}"
+                else:
+                    content_str = str(doc)
+                    
                 results.append({
                     "score": float(distances[0][i]),
-                    "content": self.documents[idx]
+                    "content": content_str
                 })
         return results
 
@@ -48,12 +57,12 @@ def get_support_kb():
     return kb_instance
 
 def rag_search_tool(query: str) -> str:
-    """Tool function used by the Support Agent to find answers in knowledge base."""
+    """Tool function used by the Agent to find answers in knowledge base."""
     kb = get_support_kb()
     results = kb.search(query)
     
     if not results:
-        return "No relevant historical customer support tickets found."
+        return "No relevant historical semantic data found."
     
     context = "\n---\n".join([r['content'] for r in results])
-    return f"Historical Context from Past Reviews/Tickets:\n{context}"
+    return f"Historical Context from E-Commerce & Customer Datasets:\n{context}"

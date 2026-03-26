@@ -130,8 +130,8 @@
                         <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);gap:14px">
                             <div class="mini-kpi-card"><span class="mkpi-label">High-Risk</span><span class="mkpi-val">58</span><span class="mkpi-badge danger">● Monitoring</span></div>
                             <div class="mini-kpi-card"><span class="mkpi-label">Top Leads</span><span class="mkpi-val">124</span><span class="mkpi-badge success">↑ +14%</span></div>
-                            <div class="mini-kpi-card"><span class="mkpi-label">Campaign</span><span class="mkpi-val">A+</span><span class="mkpi-badge info">(86%)</span></div>
-                            <div class="mini-kpi-card"><span class="mkpi-label">Churn Int.</span><span class="mkpi-val">3</span><span class="mkpi-badge warning">● Active</span></div>
+                            <div class="mini-kpi-card"><span class="mkpi-label">Global Sentiment</span><span class="mkpi-val" id="dash-sentiment">Neutral</span><span class="mkpi-badge info" id="dash-sentiment-badge">Dataset Active</span></div>
+                            <div class="mini-kpi-card"><span class="mkpi-label">Kaggle Data</span><span class="mkpi-val">4 Sets</span><span class="mkpi-badge success">● Integrated</span></div>
                         </div>
                     </div>
                     <div class="card">
@@ -325,6 +325,24 @@
                         </div>
                     </div>
                 </div>
+                <!-- Global Market Benchmarking -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📈 Global Market Benchmarking (Kaggle Trends)</h3>
+                        <span class="badge-sm">External Intelligence</span>
+                    </div>
+                    <div class="dash-row" style="grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <p style="font-size: 0.85rem; color: #7e8299; margin-bottom: 10px;">Top Amazon Mobile Brand Pricing (USD)</p>
+                            <div class="horizontal-bar-chart" id="sales-brand-comparison"></div>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.85rem; color: #7e8299; margin-bottom: 10px;">Avg. Spending by Demographic (Kaggle Trends)</p>
+                            <div class="horizontal-bar-chart" id="sales-demographic-spend"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Predict for Sales -->
                 <div class="card">
                     <div class="card-header">

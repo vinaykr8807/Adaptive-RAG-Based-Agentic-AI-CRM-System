@@ -17,17 +17,14 @@ def get_db_toolkit():
     # We provide meta-information to the agent about what each table contains, adapting to Indian context
     core_schema = """
     CRM Database Schema Context:
-    1. 'customers': 
-        - Fields: Customer_ID, Full_Name, Phone (Indian prefix), Email, City, State (Indian States), GSTIN (15-digit code), Industry, Segment, Annual_Revenue_INR_Lakhs, Credit_Score.
-        - Use Case: Lookup Indian customer profiles, contact info, Segment, or GST status.
-    2. 'sales': 
-        - Fields: order_id, order_date, customer_id, product_id, category, sales, quantity, profit, city, state.
-        - Use Case: Deal tracking, revenue calculations, state-wise sales heatmaps in India.
-    3. 'churn_analysis':
-        - Fields: customerid, gender, tenure, internetservice, contract, paymentmethod, monthlycharges, churn (Yes/No).
-        - Use Case: High-value churn risk prediction and retention intelligence.
-    4. 'marketing':
-        - Fields: id, year_birth, education, income, kidhome, mntwines, response, complain.
-        - Use Case: Demographics, campaign generation, segmentation based on INR income.
+    1. 'customers': Fields: Customer_ID, Full_Name, Phone, Email, City, State, GSTIN, Industry.
+    2. 'sales' & 'deals': Deal tracking, revenue calculations, state-wise sales heatmaps in India.
+    3. 'churn_analysis': High-value churn risk prediction and retention intelligence.
+    
+    [ADVANCED INTELLIGENCE DATA PIPELINES]:
+    5. 'shopping_trends': Fields: customer_id, age, gender, item_purchased, category, purchase_amount_usd, season, review_rating. Use Case: Marketing Data Pipeline, trend visualization, finding out what seasons or demographics to target.
+    6. 'amazon_mobiles': Fields: product_name, brand_name, price, rating, reviews. Use Case: Sales Intelligence, analyzing competitor pricing and phone features.
+    7. 'flipkart_products': Fields: product_name, category, retail_price, brand. Use Case: E-Commerce competitive pricing intelligence.
+    8. 'customer_sentiment': Fields: text, issue, sentiment, product_category. Use Case: Deeper Churn Analysis, mapping what product categories receive negative sentiment or issues in support tickets.
     """
     return db, query_tool, core_schema

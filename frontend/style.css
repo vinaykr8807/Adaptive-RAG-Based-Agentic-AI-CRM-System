@@ -504,43 +504,70 @@ body {
    KANBAN BOARD
    ============================================= */
 .kanban-board {
-    display: flex; gap: 16px;
-    overflow-x: auto; padding-bottom: 12px;
+    display: flex; flex-direction: column; gap: 28px;
+    padding-bottom: 40px;
+    margin-top: 10px;
 }
-.kanban-board::-webkit-scrollbar { height: 5px; }
-.kanban-board::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 10px; }
+/* Disable horizontal scroll since we are going vertical */
+.kanban-board::-webkit-scrollbar { width: 0; height: 0; }
+
 .kanban-col {
-    min-width: 240px; flex: 1;
-    background: #f4f6f9; border-radius: var(--radius-md);
-    padding: 0 0 16px;
+    width: 100%; border-radius: var(--radius-md);
+    background: white; border: 1px solid var(--border);
     display: flex; flex-direction: column; gap: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
 }
+
 .kanban-col-header {
-    display: flex; align-items: center; gap: 10px;
-    padding: 14px 16px;
-    font-size: 0.85rem; font-weight: 700; color: var(--kc, var(--primary));
-    border-bottom: 2px solid var(--kc, var(--primary));
-    margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: flex-start;
+    padding: 20px 24px; background: white;
+    font-size: 1.05rem; font-weight: 800; color: var(--text);
+    border-bottom: 1px solid var(--border);
+    border-left: 6px solid var(--kc, var(--primary));
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
+.kanban-col-header i { font-size: 0.7rem; margin-right: 12px; }
 .kcount {
-    margin-left: auto; background: var(--kc, var(--primary));
-    color: white; font-size: 0.7rem; font-weight: 800;
-    padding: 1px 7px; border-radius: 20px;
+    margin-left: 12px; background: var(--kc, var(--primary)); opacity: 0.8 !important;
+    color: white !important; font-size: 0.72rem; font-weight: 800;
+    padding: 2px 10px; border-radius: 20px;
 }
-.kanban-cards { display: flex; flex-direction: column; gap: 10px; padding: 0 10px; }
+.kanban-cards { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 16px; 
+    padding: 20px 24px 30px; 
+}
+
 .kanban-card {
-    background: white; border-radius: var(--radius-sm);
-    padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    cursor: pointer; transition: 0.2s;
-    border-left: 3px solid transparent;
+    background: white; border-radius: var(--radius-md);
+    padding: 14px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    cursor: pointer; transition: all 0.25s cubic-bezier(0.1, 0.7, 0.1, 1);
+    position: relative; overflow: hidden;
+    border: 1px solid transparent;
 }
-.kanban-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); transform: translateY(-2px); border-left-color: var(--primary); }
-.kcard-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; }
-.kcard-customer { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
-.kcard-meta { display: flex; justify-content: space-between; align-items: center; }
-.kcard-value { font-size: 0.82rem; font-weight: 800; color: var(--primary); }
-.kanban-empty { color: var(--text-muted); font-size: 0.82rem; text-align: center; padding: 20px; }
-.kanban-loading { text-align: center; padding: 20px; color: var(--text-muted); }
+.kanban-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-color: rgba(54,153,255,0.2); }
+
+.kcard-title { font-weight: 700; font-size: 0.85rem; color: #1e1e2d; margin-bottom: 4px; line-height: 1.4; }
+.kcard-customer { font-size: 0.74rem; color: #7e8299; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; font-weight: 500; }
+.kcard-customer i { font-size: 0.65rem; opacity: 0.7; }
+
+.kcard-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-top: 4px; border-top: 1px solid #f9fafb; }
+.kcard-value { font-size: 0.8rem; font-weight: 800; color: var(--primary); }
+.win-prob-badge { font-size: 0.68rem; font-weight: 600; color: #7e8299; background: #f3f6f9; padding: 1px 6px; border-radius: 4px; }
+
+/* AI Score Button in Card */
+.score-btn {
+    width: 100%; padding: 7px; border: 1.5px solid rgba(54,153,255,0.1);
+    background: transparent; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+    color: var(--primary); cursor: pointer; display: flex; align-items: center;
+    justify-content: center; gap: 6px; transition: 0.2s;
+}
+.score-btn:hover { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 12px rgba(54,153,255,0.2); }
+.score-btn i { font-size: 0.68rem; }
+
+.kanban-empty { color: #b5b5c3; font-size: 0.8rem; text-align: center; padding: 40px 20px; font-weight: 500; }
+.kanban-loading { text-align: center; padding: 40px; color: var(--primary); font-size: 1.2rem; }
 
 /* =============================================
    MODALS
@@ -758,8 +785,8 @@ body {
 .stat-val { font-size: 1rem; font-weight: 800; color: var(--text); }
 
 .analysis-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
-.analysis-chart-card { }
-.analysis-stats-card { }
+.analysis-chart-card { background: white; border-radius: var(--radius-md); padding: 24px; box-shadow: var(--card-shadow); }
+.analysis-stats-card { background: white; border-radius: var(--radius-md); padding: 24px; box-shadow: var(--card-shadow); }
 .kmetrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .kmetric-card { background: var(--bg); border-radius: var(--radius-sm); padding: 14px; border-left: 3px solid var(--mc, var(--primary)); }
 .kmetric-key { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; display: block; margin-bottom: 4px; }
@@ -815,9 +842,6 @@ body {
 /* =============================================
    DEAL SCORING
    ============================================= */
-.score-btn { width: 100%; margin-top: 8px; padding: 6px; background: rgba(54,153,255,0.08); border: 1px dashed #3699ff44; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600; color: var(--primary); cursor: pointer; transition: 0.2s; }
-.score-btn:hover { background: rgba(54,153,255,0.15); }
-.win-prob-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; background: var(--bg); color: var(--text-muted); }
 .score-display { display: flex; gap: 20px; align-items: center; margin-bottom: 16px; }
 .score-circle { width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(var(--sc,#3699ff) var(--score-pct,50%), var(--border) 0); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
 .score-circle::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: white; }
@@ -830,7 +854,7 @@ body {
 /* =============================================
    CAMPAIGN RESULT OUTPUT
    ============================================= */
-.campaign-result { }
+.campaign-result { background: white; border-radius: var(--radius-md); padding: 24px; box-shadow: var(--card-shadow); }
 .camp-res-header { background: linear-gradient(135deg, #8950fc, #3699ff); border-radius: var(--radius-md); padding: 24px 28px; color: white; margin-bottom: 20px; }
 .camp-res-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
 .camp-res-tagline { font-size: 1rem; color: rgba(255,255,255,0.8); font-style: italic; margin-bottom: 12px; }

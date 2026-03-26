@@ -245,6 +245,24 @@ async function initDashboard() {
                 if (regions[i]) el.textContent = fmtC(regions[i].total);
             });
         } catch(e) {}
+
+        // --- Fetch New Global Sentiment for Dashboard ---
+        try {
+            const sentimentData = await apiFetch("/churn/sentiment-analysis");
+            if(sentimentData && sentimentData.length > 0) {
+                // Find the score with max count
+                const top = sentimentData.reduce((prev, current) => (prev.count > current.count) ? prev : current);
+                const labelsMap = {"0": "Negative", "2": "Neutral", "4": "Positive"};
+                const el = document.getElementById("dash-sentiment");
+                const badge = document.getElementById("dash-sentiment-badge");
+                if (el) el.textContent = labelsMap[top.sentiment_score] || "Neutral";
+                if (badge) {
+                    if (top.sentiment_score == "0") { badge.className = "mkpi-badge danger"; badge.textContent = "Low Confidence"; }
+                    else if (top.sentiment_score == "4") { badge.className = "mkpi-badge success"; badge.textContent = "High Positivity"; }
+                    else { badge.className = "mkpi-badge info"; badge.textContent = "Steady Data"; }
+                }
+            }
+        } catch(ee) {}
     } catch(e) { console.warn("Dashboard KPI load:", e); }
 }
 
@@ -606,9 +624,23 @@ async function initSales() {
 
         try {
             const reg=await apiFetch("/sales/by-region");
-            renderHorizBars("sales-region-chart", reg,"region","total");
+            renderHorizBars("sales-region-chart", reg, "region", "total");
         } catch(e){}
-    } catch(e){
+
+        // --- New Kaggle Dataset Visualizations ---
+        try {
+            const brandComp = await apiFetch("/market/brand-comparison");
+            renderHorizBars("sales-brand-comparison", brandComp.amazon, "brand", "price");
+
+            const demoSpend = await apiFetch("/market/spending-by-demographic");
+            // Map the demo data to a format renderHorizBars likes (Top 6)
+            const mappedDemo = demoSpend.slice(0,6).map(d => ({ 
+                label: `${d.gender} (${d.category})`, 
+                value: d.avg_spend 
+            }));
+            renderHorizBars("sales-demographic-spend", mappedDemo, "label", "value");
+        } catch(ee) { console.warn("Kaggle Visuals:", ee); }
+    } catch(e) {
         document.getElementById("sales-chart-bars").innerHTML=`<p style="color:#f64e60;padding:20px">${e.message}</p>`;
     }
 }
@@ -735,6 +767,17 @@ async function initChurn() {
         renderHorizBars("churn-by-contract",contracts,"contract","churned","#f64e60");
         const internet=await apiFetch("/churn/by-internet");
         renderHorizBars("churn-by-internet",internet,"internetservice","churned","#8950fc");
+
+        // --- New Kaggle Sentiment Overview ---
+        try {
+            const sentimentData = await apiFetch("/churn/sentiment-analysis");
+            const labelsMap = {"0": "Negative", "2": "Neutral", "4": "Positive"};
+            const mappedSentiment = sentimentData.map(s => ({
+                label: labelsMap[s.sentiment_score] || "Neutral",
+                count: s.count
+            }));
+            renderHorizBars("churn-sentiment-chart", mappedSentiment, "label", "count", "#f64e60");
+        } catch(eee) { console.warn("Sentiment Visuals:", eee); }
     } catch(e){console.error(e);}
 }
 

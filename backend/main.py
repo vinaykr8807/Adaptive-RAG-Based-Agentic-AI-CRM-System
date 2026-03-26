@@ -268,46 +268,54 @@ def add_deal(req: AddDealRequest):
 # ==============================================================
 @app.get("/sales/kpis")
 def sales_kpis():
-    total_sales  = query_db("SELECT ROUND(SUM(sales), 2) as v FROM sales")[0]["v"] or 0
-    total_orders = query_db("SELECT COUNT(*) as v FROM sales")[0]["v"]
-    avg_sales    = query_db("SELECT ROUND(AVG(sales), 2) as v FROM sales")[0]["v"] or 0
-    # Top performing region
+    # Integrated Kaggle Data Pipeline
+    total_sales  = query_db("SELECT ROUND(SUM(purchase_amount_usd), 2) as v FROM shopping_trends")[0]["v"] or 0
+    total_orders = query_db("SELECT COUNT(*) as v FROM shopping_trends")[0]["v"]
+    avg_sales    = query_db("SELECT ROUND(AVG(purchase_amount_usd), 2) as v FROM shopping_trends")[0]["v"] or 0
     top_region   = query_db("""
-        SELECT state as State, ROUND(SUM(sales),2) as revenue
-        FROM sales WHERE state IS NOT NULL AND state != ''
-        GROUP BY state ORDER BY revenue DESC LIMIT 1
+        SELECT location as State, ROUND(SUM(purchase_amount_usd),2) as revenue
+        FROM shopping_trends WHERE location IS NOT NULL AND location != ''
+        GROUP BY location ORDER BY revenue DESC LIMIT 1
     """)
     return {
         "total_sales": total_sales,
         "total_orders": total_orders,
         "avg_sales": avg_sales,
-        "top_region": top_region[0] if top_region else {"State": "Maharashtra", "revenue": 0}
+        "top_region": top_region[0] if top_region else {"State": "Montana", "revenue": 0}
     }
 
 @app.get("/sales/by-category")
 def sales_by_category():
+    # Integrating new Marketing Pipeline Kaggle Data straight into Sales Visualization Dashboard
     rows = query_db("""
-        SELECT category, ROUND(SUM(sales),2) as total
-        FROM sales GROUP BY category ORDER BY total DESC LIMIT 8
+        SELECT category, ROUND(SUM(purchase_amount_usd),2) as total
+        FROM shopping_trends GROUP BY category ORDER BY total DESC LIMIT 8
     """)
+    # Fallback to legacy sales table if empty
+    if not rows:
+        rows = query_db("""
+            SELECT category, ROUND(SUM(sales),2) as total
+            FROM sales GROUP BY category ORDER BY total DESC LIMIT 8
+        """)
     return rows
 
 @app.get("/sales/trend")
 def sales_trend():
-    """Monthly sales trend for sparkline charts."""
+    """Seasonal sales trend mapped to month for frontend sparkline charts."""
+    # Prefix year so UI slices off the first 5 characters correctly giving 'Winter', 'Spring'
     rows = query_db("""
-        SELECT SUBSTR(order_date, 1, 7) as month, ROUND(SUM(sales),2) as total
-        FROM sales WHERE order_date IS NOT NULL
-        GROUP BY month ORDER BY month DESC LIMIT 12
+        SELECT '2026-' || season as month, ROUND(SUM(purchase_amount_usd),2) as total
+        FROM shopping_trends WHERE season IS NOT NULL
+        GROUP BY season ORDER BY total DESC LIMIT 12
     """)
     return list(reversed(rows))
 
 @app.get("/sales/by-region")
 def sales_by_region():
     rows = query_db("""
-        SELECT state as region, ROUND(SUM(sales),2) as total
-        FROM sales WHERE state IS NOT NULL AND state != ''
-        GROUP BY state ORDER BY total DESC LIMIT 6
+        SELECT location as region, ROUND(SUM(purchase_amount_usd),2) as total
+        FROM shopping_trends WHERE location IS NOT NULL AND location != ''
+        GROUP BY location ORDER BY total DESC LIMIT 6
     """)
     return rows
 
@@ -336,6 +344,34 @@ def churn_by_internet():
                SUM(CASE WHEN churn='Yes' THEN 1 ELSE 0 END) as churned
         FROM churn_analysis GROUP BY internetservice
     """)
+
+@app.get("/churn/sentiment-analysis")
+def churn_sentiment_analysis():
+    """Extract raw sentiment trend from the Kaggle Sentiment140 table."""
+    # Data is in the format: "0" (label), "1467810369" (id), ...
+    # Column 0 is sentiment (0=neg, 2=neutral, 4=pos)
+    rows = query_db("""
+        SELECT sentiment_score, COUNT(*) as count 
+        FROM customer_sentiment GROUP BY sentiment_score
+    """)
+    return rows
+
+@app.get("/market/spending-by-demographic")
+def market_spending():
+    """Kaggle shopping_trends dashboard visualization."""
+    return query_db("""
+        SELECT age, gender, category, AVG(purchase_amount_usd) as avg_spend 
+        FROM shopping_trends GROUP BY gender, category ORDER BY avg_spend DESC LIMIT 15
+    """)
+
+@app.get("/market/brand-comparison")
+def brand_comparison():
+    """Compare Amazon Mobile pricing vs Global Retail (using our Kaggle datasets)."""
+    amazon = query_db("""
+        SELECT brand_name as brand, ROUND(AVG(price), 2) as price 
+        FROM amazon_mobiles WHERE price > 0 GROUP BY brand_name ORDER BY price DESC LIMIT 5
+    """)
+    return {"amazon": amazon}
 
 # ==============================================================
 # MARKET INTELLIGENCE ENDPOINT (Serper + Tavily)
