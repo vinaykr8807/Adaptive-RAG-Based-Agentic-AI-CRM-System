@@ -1,0 +1,17 @@
+# Environment Variables
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+
+# Data bases that shouldn't be pushed (unless desired)
+# The user said push EVERYTHING EXCEPT .env files, including huge datasets.
+# I will not ignore sqlite databases here as they might want it, but wait, usually DBs are ignored.
+# I will leave *.sqlite trackable unless they instructed otherwise.
+
+# Mac/OS
+.DS_Store

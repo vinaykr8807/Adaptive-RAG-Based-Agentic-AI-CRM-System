@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+langchain
+langchain-core
+langchain-community
+langchain-openai
+langgraph
+langchain-groq
+sentence-transformers
+faiss-cpu
+pandas
+sqlitedict
+redis
+pydantic
+tavily-python
+python-dotenv

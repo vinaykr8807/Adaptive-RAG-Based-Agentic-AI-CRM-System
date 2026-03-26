@@ -1,0 +1,10 @@
+INFO:     Started server process [39428]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+✅ Redis Connected
+🧠 [Groq Llama-3] Classifying Intent for: 'What are the latest trends in the Indian CRM market?'
+🌐 Market Intelligence Agent (Tavily) crawling for: 'What are the latest trends in the Indian CRM market?'
+🌐 [Tavily] Executing semantic internet search for: What are the latest trends in the Indian CRM market?
+🗣️ [Groq Llama-3] Generating response based on 'market' context...
+INFO:     127.0.0.1:55656 - "POST /ask HTTP/1.1" 200 OK

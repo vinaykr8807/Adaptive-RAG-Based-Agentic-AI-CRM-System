@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Insight Architect CRM – India Edition</title>
+    <meta name="description" content="Adaptive RAG-powered Agentic CRM with real-time Market & Customer Intelligence for the Indian enterprise market.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=2.5">
+</head>
+<body>
+<div class="layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-brain"></i></div>
+            <div class="brand-text">
+                <h2>AI Insight CRM</h2>
+                <span class="india-badge">🇮🇳 India Edition</span>
+            </div>
+        </div>
+        <div class="menu-section-label">MAIN</div>
+        <nav class="menu">
+            <a href="#" class="menu-item active" data-page="dashboard" id="nav-dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <a href="#" class="menu-item" data-page="customers" id="nav-customers"><i class="fas fa-users"></i><span>Customers</span></a>
+            <a href="#" class="menu-item" data-page="deals" id="nav-deals"><i class="fas fa-handshake"></i><span>Deals Pipeline</span></a>
+            <a href="#" class="menu-item" data-page="sales" id="nav-sales"><i class="fas fa-chart-line"></i><span>Sales Intelligence</span></a>
+            <a href="#" class="menu-item" data-page="churn" id="nav-churn"><i class="fas fa-fire-flame-curved"></i><span>Churn Analysis</span></a>
+            <a href="#" class="menu-item" data-page="marketing" id="nav-marketing"><i class="fas fa-bullhorn"></i><span>Marketing</span></a>
+            <a href="#" class="menu-item" data-page="support" id="nav-support"><i class="fas fa-headset"></i><span>Support</span></a>
+        </nav>
+        <div class="menu-section-label">INTELLIGENCE</div>
+        <nav class="menu">
+            <a href="#" class="menu-item ai-item" data-page="hub" id="nav-hub">
+                <i class="fas fa-rocket"></i><span>Intelligence Hub</span>
+                <span class="live-badge">AI</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <img src="https://ui-avatars.com/api/?name=Vinay+Kumar&background=3699ff&color=fff&size=40" alt="User">
+            <div class="user-info"><p class="name">Vinay Kumar</p><p class="role">Sales Director</p></div>
+            <i class="fas fa-ellipsis-v" style="margin-left:auto;color:#6c6e83;cursor:pointer"></i>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search customers, GSTINs, deals..." id="global-search">
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="ai-status"><div class="pulse-dot"></div>Groq Llama-3 · Active</div>
+                <button class="btn primary-btn" id="new-deal-btn"><i class="fas fa-plus"></i> New Deal</button>
+                <button class="btn secondary-btn" onclick="openAddCustomerModal()"><i class="fas fa-user-plus"></i> Add Customer</button>
+            </div>
+        </header>
+
+        <div class="pages-container">
+
+            <!-- ========== DASHBOARD ========== -->
+            <div class="page active" id="page-dashboard">
+                <div class="page-header">
+                    <div><h1>Dashboard</h1><p class="subtitle">Good morning! Here's what's happening with your business today.</p></div>
+                    <div class="date-badge"><i class="fas fa-calendar-alt"></i> March 2026</div>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi-card" style="--accent:#3699ff">
+                        <div class="kpi-icon" style="background:rgba(54,153,255,0.1);color:#3699ff"><i class="fas fa-rupee-sign"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Total Sales</div><div class="kpi-value" id="dash-total-sales">₹22.62L</div><div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 12.5% vs last month</div></div>
+                        <div class="kpi-spark"><canvas id="spark1" width="80" height="36"></canvas></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#1bc5bd">
+                        <div class="kpi-icon" style="background:rgba(27,197,189,0.1);color:#1bc5bd"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Total Orders</div><div class="kpi-value" id="dash-total-orders">—</div><div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 8.2%</div></div>
+                        <div class="kpi-spark"><canvas id="spark2" width="80" height="36"></canvas></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#ffa800">
+                        <div class="kpi-icon" style="background:rgba(255,168,0,0.1);color:#ffa800"><i class="fas fa-fire"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Churn Rate</div><div class="kpi-value" id="dash-churn-rate">—</div><div class="kpi-trend down"><i class="fas fa-arrow-down"></i> High Risk</div></div>
+                        <div class="kpi-spark"><canvas id="spark3" width="80" height="36"></canvas></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#8950fc">
+                        <div class="kpi-icon" style="background:rgba(137,80,252,0.1);color:#8950fc"><i class="fas fa-handshake"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Deals (Pipeline)</div><div class="kpi-value" id="dash-deals">—</div><div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 5.7%</div></div>
+                        <div class="kpi-spark"><canvas id="spark4" width="80" height="36"></canvas></div>
+                    </div>
+                </div>
+                <div class="dash-row">
+                    <div class="card">
+                        <div class="card-header"><h3>Recent Activity</h3><a href="#" class="view-all" onclick="window.toggleActivity(event, this)">View All</a></div>
+                        <ul class="activity-list" id="main-activity-list">
+                            <li><div class="act-icon blue"><i class="fas fa-user-plus"></i></div><div class="act-info"><p>Rahul Sharma added as new lead</p><small>Mumbai · 5 min ago</small></div></li>
+                            <li><div class="act-icon green"><i class="fas fa-handshake"></i></div><div class="act-info"><p>Deal closed with Tata Digital</p><small>₹4.5L · Bengaluru · 20 min ago</small></div></li>
+                            <li><div class="act-icon yellow"><i class="fas fa-exclamation"></i></div><div class="act-info"><p>Churn alert: Priya Verma</p><small>Hyderabad · High Risk</small></div></li>
+                            <li><div class="act-icon purple"><i class="fas fa-bullhorn"></i></div><div class="act-info"><p>Campaign Diwali 2026 launched</p><small>4,200 customers reached</small></div></li>
+                            <li class="extra-act" style="display:none"><div class="act-icon blue" style="background:rgba(54,153,255,0.1);color:#3699ff"><i class="fas fa-envelope-open-text"></i></div><div class="act-info"><p>Support Ticket #884 resolved</p><small>3 hrs ago</small></div></li>
+                            <li class="extra-act" style="display:none"><div class="act-icon green" style="background:rgba(11,183,131,0.1);color:#0bb783"><i class="fas fa-file-invoice"></i></div><div class="act-info"><p>Invoice #INV-2026 generated</p><small>5 hrs ago</small></div></li>
+                            <li class="extra-act" style="display:none"><div class="act-icon yellow" style="background:rgba(255,168,0,0.1);color:#ffa800"><i class="fas fa-chart-line"></i></div><div class="act-info"><p>Weekly Sales Report ready</p><small>Yesterday</small></div></li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Sales Pipeline <span class="badge-sm">Q1 2026</span></h3></div>
+                        <div class="funnel">
+                            <div class="funnel-bar" style="background:rgba(54,153,255,0.1)"><span class="stage-label">Leads</span><strong>1,245</strong></div>
+                            <div class="funnel-bar" style="background:rgba(27,197,189,0.1)"><span class="stage-label">Qualified</span><strong>934</strong></div>
+                            <div class="funnel-bar" style="background:rgba(255,168,0,0.1)"><span class="stage-label">Proposal</span><strong>648</strong></div>
+                            <div class="funnel-bar" style="background:rgba(137,80,252,0.1)"><span class="stage-label">Negotiation</span><strong>436</strong></div>
+                            <div class="funnel-bar" style="background:rgba(11,183,131,0.1)"><span class="stage-label">Closed Won</span><strong>382</strong></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Top Regions 🇮🇳</h3></div>
+                        <ul class="regions-list" id="dash-regions">
+                            <li><div class="region-name">Maharashtra</div><div class="region-bar-wrap"><div class="region-bar" style="width:90%;background:#3699ff"></div></div><strong>₹2.17L</strong></li>
+                            <li><div class="region-name">Karnataka</div><div class="region-bar-wrap"><div class="region-bar" style="width:78%;background:#1bc5bd"></div></div><strong>₹2.02L</strong></li>
+                            <li><div class="region-name">Delhi NCR</div><div class="region-bar-wrap"><div class="region-bar" style="width:72%;background:#ffa800"></div></div><strong>₹1.98L</strong></li>
+                            <li><div class="region-name">Telangana</div><div class="region-bar-wrap"><div class="region-bar" style="width:68%;background:#8950fc"></div></div><strong>₹1.96L</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="dash-row" style="grid-template-columns:1.6fr 1fr">
+                    <div class="card">
+                        <div class="card-header"><h3>AI Insights Summary</h3></div>
+                        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);gap:14px">
+                            <div class="mini-kpi-card"><span class="mkpi-label">High-Risk</span><span class="mkpi-val">58</span><span class="mkpi-badge danger">● Monitoring</span></div>
+                            <div class="mini-kpi-card"><span class="mkpi-label">Top Leads</span><span class="mkpi-val">124</span><span class="mkpi-badge success">↑ +14%</span></div>
+                            <div class="mini-kpi-card"><span class="mkpi-label">Campaign</span><span class="mkpi-val">A+</span><span class="mkpi-badge info">(86%)</span></div>
+                            <div class="mini-kpi-card"><span class="mkpi-label">Churn Int.</span><span class="mkpi-val">3</span><span class="mkpi-badge warning">● Active</span></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Quick Actions</h3></div>
+                        <div class="quick-actions-list">
+                            <button class="qa-btn qa-primary" onclick="openAddCustomerModal()"><i class="fas fa-user-plus"></i> Add New Customer</button>
+                            <button class="qa-btn" onclick="openAddDealModal()"><i class="fas fa-handshake"></i> Add New Deal</button>
+                            <button class="qa-btn" onclick="showPage('hub');setHubMode('analyze')"><i class="fas fa-rocket"></i> Intelligence Hub</button>
+                            <button class="qa-btn" onclick="showPage('churn');setTimeout(()=>runChurnAI(),500)"><i class="fas fa-bolt"></i> AI Churn Analysis</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== CUSTOMERS – Live Intelligence ========== -->
+            <div class="page" id="page-customers">
+                <div class="page-header">
+                    <div><h1>Live Customer Intelligence</h1><p class="subtitle">5,000+ Indian enterprise clients · AI risk scoring · Live signals · Contextual insights</p></div>
+                    <button class="btn primary-btn" onclick="openAddCustomerModal()"><i class="fas fa-user-plus"></i> Add Customer</button>
+                </div>
+
+                <!-- Customer Intelligence Drawer (appears on row click) -->
+                <div class="cust-intel-drawer" id="cust-intel-drawer" style="display:none">
+                    <div class="cid-header">
+                        <div class="cid-title-row">
+                            <div class="cid-avatar" id="cid-avatar">VK</div>
+                            <div>
+                                <h3 id="cid-name">Customer Name</h3>
+                                <p id="cid-meta" style="font-size:.8rem;color:#7e8299"></p>
+                            </div>
+                            <div class="cid-risk-badge" id="cid-risk-badge">
+                                <span id="cid-risk-score">—</span>
+                                <small>Risk</small>
+                            </div>
+                            <button class="icon-btn" onclick="closeCustIntelDrawer()" style="margin-left:auto;border:none;background:var(--bg)"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="cid-body" id="cid-body">
+                        <div class="cid-loading"><i class="fas fa-spinner fa-spin"></i> Loading customer intelligence…</div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:0;overflow:hidden">
+                    <div class="table-toolbar">
+                        <input type="text" class="table-search" id="cust-filter" placeholder="🔍 Search by name, GSTIN, city…">
+                        <div class="table-filters">
+                            <select class="filter-select" id="seg-filter"><option value="">All Segments</option><option>Enterprise</option><option>SME</option><option>Mid-Market</option><option>Micro</option></select>
+                            <select class="filter-select" id="state-filter"><option value="">All States</option><option>Maharashtra</option><option>Karnataka</option><option>Delhi</option><option>West Bengal</option><option>Tamil Nadu</option><option>Gujarat</option></select>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="crm-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Customer</th>
+                                    <th>Location</th>
+                                    <th>GSTIN</th>
+                                    <th>Industry</th>
+                                    <th>Segment</th>
+                                    <th>Revenue</th>
+                                    <th>Status</th>
+                                    <th>🤖 AI Risk</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customer-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="cust-count-label">Loading…</span>
+                        <div class="pagination" id="cust-pagination"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== DEALS PIPELINE – AI Sales Intelligence Board ========== -->
+            <div class="page" id="page-deals">
+                <div class="page-header">
+                    <div><h1>AI Sales Intelligence Board</h1><p class="subtitle">Kanban pipeline · AI win scoring · Market signals · Deal alerts</p></div>
+                    <div style="display:flex;gap:10px">
+                        <button class="btn secondary-btn" onclick="loadPipelineReview()"><i class="fas fa-chart-bar"></i> Pipeline Review</button>
+                        <button class="btn secondary-btn" onclick="loadPredictiveAI('deals','What will happen to our deals pipeline?')"><i class="fas fa-crystal-ball" style="font-size:.8rem"></i> Predict</button>
+                        <button class="btn primary-btn" onclick="openAddDealModal()"><i class="fas fa-plus"></i> New Deal</button>
+                    </div>
+                </div>
+
+                <!-- Pipeline Review Panel -->
+                <div class="pipeline-review-panel card" id="pipeline-review-panel" style="display:none">
+                    <div class="card-header">
+                        <h3>📊 AI Pipeline Review</h3>
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <span id="pr-cached-tag" style="display:none" class="cached-badge" style="position:static">⚡ Cached</span>
+                            <button class="icon-btn" onclick="document.getElementById('pipeline-review-panel').style.display='none'" style="border:none;background:var(--bg)"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div id="pipeline-review-body" class="pr-body"></div>
+                </div>
+
+                <!-- Predictive Panel -->
+                <div class="predictive-panel card" id="deals-predict-panel" style="display:none">
+                    <div class="card-header">
+                        <h3>🔮 What Happens Next?</h3>
+                        <button class="icon-btn" onclick="document.getElementById('deals-predict-panel').style.display='none'" style="border:none;background:var(--bg)"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div id="deals-predict-body" class="pred-grid"></div>
+                </div>
+
+                <!-- Deal Intelligence Drawer -->
+                <div class="deal-intel-drawer" id="deal-intel-drawer" style="display:none">
+                    <div class="did-header">
+                        <div>
+                            <h4 id="did-title">Deal Intelligence</h4>
+                            <span id="did-customer" style="font-size:.8rem;color:#7e8299"></span>
+                        </div>
+                        <button class="icon-btn" onclick="document.getElementById('deal-intel-drawer').style.display='none'" style="border:none;background:var(--bg)"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div id="did-body" class="did-body"></div>
+                </div>
+
+                <div class="card" style="padding:20px">
+                    <div class="kanban-board">
+                        <div class="kanban-col" style="--kc:#3699ff">
+                            <div class="kanban-col-header"><i class="fas fa-circle" style="font-size:.5rem"></i> Lead <span class="kcount" id="kcount-Lead">—</span></div>
+                            <div class="kanban-cards" id="kcards-Lead"></div>
+                        </div>
+                        <div class="kanban-col" style="--kc:#1bc5bd">
+                            <div class="kanban-col-header"><i class="fas fa-circle" style="font-size:.5rem"></i> Qualified <span class="kcount" id="kcount-Qualified">—</span></div>
+                            <div class="kanban-cards" id="kcards-Qualified"></div>
+                        </div>
+                        <div class="kanban-col" style="--kc:#ffa800">
+                            <div class="kanban-col-header"><i class="fas fa-circle" style="font-size:.5rem"></i> Proposal <span class="kcount" id="kcount-Proposal">—</span></div>
+                            <div class="kanban-cards" id="kcards-Proposal"></div>
+                        </div>
+                        <div class="kanban-col" style="--kc:#8950fc">
+                            <div class="kanban-col-header"><i class="fas fa-circle" style="font-size:.5rem"></i> Negotiation <span class="kcount" id="kcount-Negotiation">—</span></div>
+                            <div class="kanban-cards" id="kcards-Negotiation"></div>
+                        </div>
+                        <div class="kanban-col" style="--kc:#0bb783">
+                            <div class="kanban-col-header"><i class="fas fa-circle" style="font-size:.5rem"></i> Closed Won <span class="kcount" id="kcount-Closed Won">—</span></div>
+                            <div class="kanban-cards" id="kcards-Closed Won"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SALES INTELLIGENCE ========== -->
+            <div class="page" id="page-sales">
+                <div class="page-header">
+                    <div><h1>Sales Intelligence</h1><p class="subtitle">Revenue analytics · Regional performance · AI sales advisor</p></div>
+                    <button class="btn primary-btn" onclick="openAddDealModal()">+ New Deal</button>
+                </div>
+                <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+                    <div class="kpi-card" style="--accent:#3699ff">
+                        <div class="kpi-icon" style="background:rgba(54,153,255,0.1);color:#3699ff"><i class="fas fa-rupee-sign"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Total Sales</div><div class="kpi-value" id="total-sales">—</div><div class="kpi-sub" id="total-sales-sub"></div></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#1bc5bd">
+                        <div class="kpi-icon" style="background:rgba(27,197,189,0.1);color:#1bc5bd"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Total Orders</div><div class="kpi-value" id="total-orders">—</div></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#8950fc">
+                        <div class="kpi-icon" style="background:rgba(137,80,252,0.1);color:#8950fc"><i class="fas fa-percent"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Avg. Order Value</div><div class="kpi-value" id="avg-profit">—</div></div>
+                    </div>
+                </div>
+                <div class="dash-row" style="grid-template-columns:1fr 1.2fr">
+                    <div class="card">
+                        <div class="card-header"><h3>Sales by Category</h3><span class="badge-sm">All Time</span></div>
+                        <div class="horizontal-bar-chart" id="sales-chart-bars"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Monthly Sales Trend</h3><span class="badge-sm">Last 12 months</span></div>
+                        <div id="sales-trend-chart" class="sensex-wrap"></div>
+                    </div>
+                </div>
+                <div class="dash-row" style="grid-template-columns:1fr 1fr">
+                    <div class="card">
+                        <div class="card-header"><h3>Revenue by State 🇮🇳</h3></div>
+                        <div class="horizontal-bar-chart" id="sales-region-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>🤖 Sales AI Advisor</h3><span class="live-badge" style="font-size:.68rem;padding:3px 8px">AI</span></div>
+                        <div class="ctx-ai-input-row">
+                            <input type="text" id="sales-ai-input" class="ctx-ai-input" placeholder="Ask about sales trends…" value="What are the top performing categories and states?">
+                            <button class="btn primary-btn" onclick="runContextualAI(document.getElementById('sales-ai-input').value,'sales',false)"><i class="fas fa-bolt"></i></button>
+                            <button class="btn secondary-btn" onclick="runContextualAI(document.getElementById('sales-ai-input').value,'sales',true)"><i class="fas fa-globe"></i></button>
+                        </div>
+                        <div class="ctx-ai-panel-inline" id="sales-ai-panel" style="display:none">
+                            <div id="sales-ai-result" class="ctx-ai-body ctx-ai-body-inline"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Predict for Sales -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🔮 Sales Predictions</h3>
+                        <button class="btn secondary-btn" onclick="loadPredictiveAI('sales','What will happen to our sales in coming weeks?','sales-pred-grid')"><i class="fas fa-bolt"></i> Generate</button>
+                    </div>
+                    <div id="sales-pred-grid" class="pred-grid" style="grid-template-columns:repeat(2,1fr)"></div>
+                </div>
+            </div>
+
+            <!-- ========== CHURN ANALYSIS ========== -->
+            <div class="page" id="page-churn">
+                <div class="page-header">
+                    <div><h1>Churn Analysis</h1><p class="subtitle">AI-powered churn detection & retention strategies</p></div>
+                </div>
+                <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr)">
+                    <div class="kpi-card" style="--accent:#f64e60">
+                        <div class="kpi-icon" style="background:rgba(246,78,96,0.1);color:#f64e60"><i class="fas fa-user-times"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Total Churned</div><div class="kpi-value" id="churn-count">—</div></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#ffa800">
+                        <div class="kpi-icon" style="background:rgba(255,168,0,0.1);color:#ffa800"><i class="fas fa-percent"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Churn Rate</div><div class="kpi-value" id="churn-rate">—</div></div>
+                    </div>
+                </div>
+                <div class="dash-row" style="grid-template-columns:1fr 1fr">
+                    <div class="card"><div class="card-header"><h3>Churn by Contract Type</h3></div><div class="horizontal-bar-chart" id="churn-by-contract"></div></div>
+                    <div class="card"><div class="card-header"><h3>Churn by Internet Service</h3></div><div class="horizontal-bar-chart" id="churn-by-internet"></div></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>🔥 AI Churn Advisor</h3><span class="live-badge" style="font-size:.68rem;padding:3px 8px;background:#f64e6022;color:#f64e60">RISK AI</span></div>
+                    <div class="ctx-ai-input-row">
+                        <input type="text" id="churn-ai-input" class="ctx-ai-input" placeholder="Ask about churn patterns…" value="Analyze current churn risk patterns and provide retention strategy">
+                        <button class="btn primary-btn" onclick="runChurnAI(false)"><i class="fas fa-bolt"></i> DB Analysis</button>
+                        <button class="btn secondary-btn" onclick="runChurnAI(true)"><i class="fas fa-globe"></i> + Live</button>
+                    </div>
+                    <div class="ctx-ai-panel-inline" id="churn-ai-panel" style="display:none">
+                        <div id="churn-ai-result" class="ctx-ai-body ctx-ai-body-inline"></div>
+                    </div>
+                </div>
+                <!-- Predictive churn panel -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🔮 Churn Predictions</h3>
+                        <button class="btn secondary-btn" onclick="loadPredictiveAI('churn','What will happen with churn in next 90 days?','churn-pred-grid')"><i class="fas fa-bolt"></i> Predict</button>
+                    </div>
+                    <div id="churn-pred-grid" class="pred-grid" style="grid-template-columns:repeat(2,1fr)"></div>
+                </div>
+            </div>
+
+            <!-- ========== MARKETING ========== -->
+            <div class="page" id="page-marketing">
+                <div class="page-header">
+                    <div><h1>Marketing Campaigns</h1><p class="subtitle">AI campaigns · Social Intelligence · Trending Hashtags · Platform Analytics</p></div>
+                    <div style="display:flex;gap:10px">
+                        <button class="btn secondary-btn" onclick="document.getElementById('social-intel-section').style.display='block';loadSocialTrends()"><i class="fas fa-hashtag"></i> Social Trends</button>
+                        <button class="btn primary-btn" id="gen-campaign-btn"><i class="fas fa-robot"></i> AI Campaign</button>
+                    </div>
+                </div>
+                <div class="campaign-grid">
+                    <div class="campaign-card active-camp"><span class="camp-badge">Active</span><div class="camp-icon" style="background:rgba(54,153,255,.1)">📱</div><h3>Diwali 2026 Push</h3><p>Targeting SME segment across Maharashtra & Karnataka</p><div class="camp-stats"><span>Reach: <b>4,200</b></span><span>CTR: <b>18%</b></span><span>ROI: <b>3.2x</b></span></div><div class="camp-progress"><div class="camp-bar" style="width:72%"></div></div><small>Ends March 31 · Budget: ₹4.5L used of ₹6L</small></div>
+                    <div class="campaign-card"><span class="camp-badge draft">Draft</span><div class="camp-icon" style="background:rgba(137,80,252,.1)">🏭</div><h3>SME Financing Push</h3><p>B2B campaign targeting manufacturing SMEs in Gujarat & Punjab</p><div class="camp-stats"><span>Target: <b>1,800</b></span><span>Budget: <b>₹3L</b></span></div><div class="camp-progress"><div class="camp-bar" style="width:0%"></div></div><small>Launches April 10 · Awaiting approval</small></div>
+                    <div class="campaign-card"><span class="camp-badge" style="background:rgba(11,183,131,0.1);color:#0bb783">Completed</span><div class="camp-icon" style="background:rgba(27,197,189,.1)">🎁</div><h3>New Year Enterprise Drive</h3><p>Enterprise renewal campaign across top 50 cities</p><div class="camp-stats"><span>Reached: <b>8,500</b></span><span>Revenue: <b>₹12.4L</b></span></div><div class="camp-progress"><div class="camp-bar" style="width:100%;background:linear-gradient(90deg,#0bb783,#1bc5bd)"></div></div><small>Completed Feb 2026 · ROI: 4.1x</small></div>
+                </div>
+
+                <!-- Social Intelligence Section -->
+                <div class="card" id="social-intel-section" style="display:none">
+                    <div class="card-header">
+                        <h3>📡 Social Intelligence</h3>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <input type="text" id="social-topic-input" class="ctx-ai-input" placeholder="e.g. Diwali sale India, CRM software…" style="max-width:280px">
+                            <select id="social-platform-select" class="filter-select">
+                                <option value="all">All Platforms</option>
+                                <option value="twitter">Twitter/X</option>
+                                <option value="instagram">Instagram</option>
+                                <option value="facebook">Facebook</option>
+                                <option value="linkedin">LinkedIn</option>
+                            </select>
+                            <button class="btn primary-btn" onclick="loadSocialTrends()"><i class="fas fa-bolt"></i> Analyze</button>
+                        </div>
+                    </div>
+                    <div id="social-intel-body">
+                        <div style="padding:20px;color:#7e8299;text-align:center"><i class="fas fa-hashtag" style="font-size:2rem;color:#e4e6ef;display:block;margin-bottom:8px"></i>Enter a topic and click Analyze to see trending hashtags, sentiment, and platform data</div>
+                    </div>
+                </div>
+
+                <!-- Marketing AI Advisor -->
+                <div class="card">
+                    <div class="card-header"><h3>🤖 Marketing AI Advisor</h3><span class="live-badge">AI + LIVE</span></div>
+                    <div class="ctx-ai-input-row">
+                        <input type="text" id="marketing-ai-input" class="ctx-ai-input" placeholder="Ask about segments, trends, campaign ROI…" value="Which customer segment should we focus on for next quarter?">
+                        <button class="btn primary-btn" onclick="runContextualAI(document.getElementById('marketing-ai-input').value,'marketing',false)"><i class="fas fa-bolt"></i> Ask AI</button>
+                        <button class="btn secondary-btn" onclick="runContextualAI(document.getElementById('marketing-ai-input').value,'marketing',true)"><i class="fas fa-globe"></i> + Live</button>
+                    </div>
+                    <div class="ctx-ai-panel-inline" id="marketing-ai-panel" style="display:none">
+                        <div id="marketing-ai-result" class="ctx-ai-body ctx-ai-body-inline"></div>
+                    </div>
+                </div>
+
+                <!-- AI Campaign Generator Panel -->
+                <div class="card ai-campaign-box" id="campaign-ai-box" style="display:none">
+                    <div class="card-header">
+                        <h3><i class="fas fa-robot" style="color:#8950fc"></i> AI Campaign Generator</h3>
+                        <button id="close-camp-ai" class="icon-btn" style="border:none;background:#f4f6f9"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="form-grid" style="margin-bottom:16px">
+                        <div class="form-group"><label>Campaign Target</label><input type="text" id="camp-target" placeholder="e.g. SME clients in Maharashtra wanting ERP software"></div>
+                        <div class="form-group"><label>Segment</label><select id="camp-segment"><option value="All">All Segments</option><option value="Enterprise">Enterprise</option><option value="SME">SME</option><option value="Mid-Market">Mid-Market</option></select></div>
+                        <div class="form-group"><label>Budget (₹ Lakhs)</label><input type="number" id="camp-budget" value="5" min="1" max="100"></div>
+                    </div>
+                    <button class="btn primary-btn" id="gen-camp-submit"><i class="fas fa-magic"></i> Generate Professional Campaign</button>
+                    <div id="camp-ai-result" style="display:none;margin-top:20px"></div>
+                </div>
+            </div>
+
+            <!-- ========== SUPPORT ========== -->
+            <div class="page" id="page-support">
+                <div class="page-header"><div><h1>Support</h1><p class="subtitle">Customer support tickets and resolution</p></div></div>
+                <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr)">
+                    <div class="kpi-card" style="--accent:#3699ff">
+                        <div class="kpi-icon" style="background:rgba(54,153,255,0.1);color:#3699ff"><i class="fas fa-headset"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Total Tickets</div><div class="kpi-value" id="sup-total">—</div></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#ffa800">
+                        <div class="kpi-icon" style="background:rgba(255,168,0,0.1);color:#ffa800"><i class="fas fa-envelope-open-text"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Open Tickets</div><div class="kpi-value" id="sup-open">—</div></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#f64e60">
+                        <div class="kpi-icon" style="background:rgba(246,78,96,0.1);color:#f64e60"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Escalated</div><div class="kpi-value" id="sup-esc">—</div><div class="kpi-trend down"><i class="fas fa-bolt"></i> Requires Attention</div></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#f64e60">
+                        <div class="kpi-icon" style="background:rgba(246,78,96,0.1);color:#f64e60"><i class="fas fa-clock"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">SLA Breaches</div><div class="kpi-value" id="sup-sla">—</div></div>
+                    </div>
+                    <div class="kpi-card" style="--accent:#0bb783">
+                        <div class="kpi-icon" style="background:rgba(11,183,131,0.1);color:#0bb783"><i class="fas fa-star"></i></div>
+                        <div class="kpi-body"><div class="kpi-label">Avg CSAT</div><div class="kpi-value" id="sup-csat">—</div><div class="kpi-trend up"><i class="fas fa-arrow-up"></i> /5.0</div></div>
+                    </div>
+                </div>
+
+                <div class="dash-row" style="grid-template-columns:1fr 1.5fr">
+                    <div class="card">
+                        <div class="card-header"><h3>Tickets by Issue Type</h3></div>
+                        <div class="horizontal-bar-chart" id="sup-by-type"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>🤖 AI Support Advisor</h3><span class="live-badge">AI</span></div>
+                        <div class="ctx-ai-input-row">
+                            <input type="text" id="support-ai-input" class="ctx-ai-input" placeholder="Ask AI about ticket patterns…" value="What are the most critical issues and retention risks?">
+                            <button class="btn primary-btn" onclick="runContextualAI(document.getElementById('support-ai-input').value,'support',false)"><i class="fas fa-bolt"></i> Analyze</button>
+                            <button class="btn secondary-btn" onclick="runContextualAI(document.getElementById('support-ai-input').value,'support',true)"><i class="fas fa-globe"></i> + Live</button>
+                        </div>
+                        <div class="ctx-ai-panel-inline" id="support-ai-panel" style="display:none">
+                            <div id="support-ai-result" class="ctx-ai-body ctx-ai-body-inline"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ticket Table -->
+                <div class="card" style="padding:0;overflow:hidden">
+                    <div class="table-toolbar">
+                        <input type="text" class="table-search" id="sup-search" placeholder="🔍 Search tickets, company, issue…">
+                        <div class="table-filters">
+                            <select class="filter-select" id="sup-status-filter">
+                                <option value="">All Statuses</option>
+                                <option>Open</option><option>In Progress</option>
+                                <option>Resolved</option><option>Escalated</option>
+                                <option>Waiting on Customer</option>
+                            </select>
+                            <select class="filter-select" id="sup-priority-filter">
+                                <option value="">All Priorities</option>
+                                <option>Critical</option><option>High</option>
+                                <option>Medium</option><option>Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="crm-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Customer / Company</th>
+                                    <th>Issue</th>
+                                    <th>Subject</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Agent</th>
+                                    <th>CSAT</th>
+                                    <th>AI Reply</th>
+                                </tr>
+                            </thead>
+                            <tbody id="support-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="sup-count-label">Loading tickets…</span>
+                        <div class="pagination-controls">
+                            <button id="sup-prev" class="btn secondary-btn" style="padding:6px 14px;font-size:.78rem" disabled><i class="fas fa-chevron-left"></i> Prev</button>
+                            <button id="sup-next" class="btn secondary-btn" style="padding:6px 14px;font-size:.78rem" disabled>Next <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Reply Drawer -->
+                <div class="deal-intel-drawer" id="sup-reply-drawer" style="display:none">
+                    <div class="did-header">
+                        <div>
+                            <h4>🤖 AI Support Reply Generator</h4>
+                            <span id="sup-reply-ticket-id" style="font-size:.78rem;color:#7e8299"></span>
+                        </div>
+                        <button class="icon-btn" onclick="document.getElementById('sup-reply-drawer').style.display='none'" style="border:none;background:var(--bg)"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="did-body">
+                        <div class="quick-summary-box" id="sup-ticket-info" style="margin-bottom:16px"></div>
+                        <div id="sup-reply-body" class="ai-loading"><i class="fas fa-spinner fa-spin"></i> Generating reply…</div>
+                        <div id="sup-reply-text" style="display:none;margin-top:16px">
+                            <div class="card-header" style="padding:0 0 10px;margin-bottom:12px;border-bottom:1px solid var(--border)">
+                                <h4 style="font-size:.88rem">AI Generated Reply</h4>
+                                <button class="btn secondary-btn" style="font-size:.72rem;padding:5px 12px" onclick="navigator.clipboard.writeText(document.getElementById('sup-reply-content').textContent);showToast('Copied!')"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                            <div id="sup-reply-content" style="background:#f4f6f9;padding:18px;border-radius:10px;font-size:.88rem;line-height:1.75;font-family:'Inter',sans-serif;color:#3f4254;white-space:pre-wrap"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== INTELLIGENCE HUB ========== -->
+            <div class="page" id="page-hub">
+                <div class="page-header">
+                    <div><h1>⚡ Intelligence Hub</h1><p class="subtitle">Groq Llama-3 · Adaptive RAG · Serper + Tavily · Redis Cache · Indian CRM Data</p></div>
+                    <div class="hub-mode-toggle">
+                        <button id="hub-mode-chat" class="hub-mode-btn active" onclick="setHubMode('chat')"><i class="fas fa-comments"></i> Chat</button>
+                        <button id="hub-mode-analyze" class="hub-mode-btn" onclick="setHubMode('analyze')"><i class="fas fa-microscope"></i> Deep Analyze</button>
+                        <button id="hub-mode-domains" class="hub-mode-btn" onclick="setHubMode('domains')"><i class="fas fa-layer-group"></i> Domain Tabs</button>
+                    </div>
+                </div>
+
+                <!-- CHAT MODE -->
+                <div id="hub-chat-panel" style="display:flex;flex:1;gap:24px;min-height:0">
+                    <div class="suggestion-sidebar">
+                        <div class="suggestion-title">Try Asking…</div>
+                        <button class="hub-suggestion-chip" data-q="Highest churn risk customers?">⚠️ Highest churn risk customers?</button>
+                        <button class="hub-suggestion-chip" data-q="Campaign ideas for Maharashtra SME leads">📢 Campaign for Maharashtra leads?</button>
+                        <button class="hub-suggestion-chip" data-q="Top selling product categories?">📦 Top selling categories?</button>
+                        <button class="hub-suggestion-chip" data-q="Handle a refund request">🎫 Handle a refund request?</button>
+                        <button class="hub-suggestion-chip" data-q="Indian ecommerce market trends live 2026">📈 Indian market trends (live)?</button>
+                        <button class="hub-suggestion-chip" data-q="Q2 2026 revenue forecast">📊 Q2 2026 revenue forecast?</button>
+                        <button class="hub-suggestion-chip" data-q="Flipkart Amazon customer sentiment India">💬 Flipkart customer sentiment?</button>
+                        <div class="suggestion-title" style="margin-top:16px">Quick Analyze</div>
+                        <button class="hub-analyze-chip hub-suggestion-chip" data-q="India retail market trends 2026" onclick="setHubMode('analyze')" style="color:#ffa800;border-color:#ffa800">🔬 India retail market</button>
+                        <button class="hub-analyze-chip hub-suggestion-chip" data-q="Customer churn India telecom 2026" onclick="setHubMode('analyze')" style="color:#f64e60;border-color:#f64e60">🔬 Churn patterns</button>
+                        <button class="hub-analyze-chip hub-suggestion-chip" data-q="Sensex BSE India market 2026" onclick="setHubMode('analyze')" style="color:#0bb783;border-color:#0bb783">🔬 Sensex analysis</button>
+                    </div>
+                    <div class="chat-panel">
+                        <div class="chat-window" id="hub-chat-window">
+                            <div class="message ai-message">
+                                <div class="avatar"><i class="fas fa-robot"></i></div>
+                                <div class="msg-wrap">
+                                    <div class="content">
+                                        Namaste! 🙏 I am your <strong>AI Intelligence Hub</strong>, powered by <strong>Groq Llama-3</strong>.<br><br>
+                                        I can route your query to: 📊 <strong>Sales Agent</strong> · 💛 <strong>Support Copilot</strong> · 📣 <strong>Marketing Engine</strong> · 🌐 <strong>Market Intelligence</strong><br><br>
+                                        Switch to <strong>🔬 Deep Analyze</strong> for structured reports with Sensex-style charts, or <strong>🗂️ Domain Tabs</strong> for E-commerce/Stock/Social intelligence.
+                                    </div>
+                                    <div class="msg-meta">AI Copilot · Just now</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="hub-typing" class="hidden" style="padding:0 24px 8px">
+                            <div class="typing-indicator"><span></span><span></span><span></span> AI is thinking…</div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="input-wrapper">
+                                <input type="text" id="hub-input" placeholder="Ask about sales, support, market trends, campaigns…">
+                                <label style="display:flex;align-items:center;gap:6px;font-size:.78rem;color:#7e8299;cursor:pointer">
+                                    <input type="checkbox" id="hub-live-toggle"> 🌐 Live
+                                </label>
+                                <button id="hub-send-btn"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                        <div style="padding:0 24px 12px;display:flex;gap:8px;justify-content:flex-end">
+                            <button id="hub-clear-btn" class="btn secondary-btn" style="font-size:.78rem;padding:6px 14px"><i class="fas fa-trash-alt"></i> Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANALYZE MODE -->
+                <div id="hub-analyze-panel" style="display:none">
+                    <div class="card analyze-search-card">
+                        <div class="analyze-header-row">
+                            <div class="analyze-icon"><i class="fas fa-microscope"></i></div>
+                            <div style="flex:1"><h3>Deep Intelligence Analysis</h3><p class="subtitle">Researcher → Analyst → Writer pipeline · Live Serper + Tavily</p></div>
+                        </div>
+                        <div class="analyze-input-row">
+                            <input type="text" id="hub-analyze-input" class="mi-search-input" placeholder="e.g. India fintech market trends 2026, Diwali festive season revenue…">
+                            <select id="hub-context-select" class="filter-select">
+                                <option value="market">🌐 Market Intel</option>
+                                <option value="sales">📊 Sales Analysis</option>
+                                <option value="churn">🔥 Churn Analysis</option>
+                                <option value="marketing">📢 Marketing</option>
+                                <option value="deals">🤝 Deal Analysis</option>
+                            </select>
+                            <button class="btn primary-btn" id="hub-analyze-btn"><i class="fas fa-microscope"></i> Deep Analyze</button>
+                        </div>
+                        <div class="mi-preset-chips">
+                            <button class="hub-analyze-chip mi-chip" data-q="India retail ecommerce market trends growth 2026">📈 India Retail 2026</button>
+                            <button class="hub-analyze-chip mi-chip" data-q="Indian SME customer churn patterns telecom banking">🔥 SME Churn Patterns</button>
+                            <button class="hub-analyze-chip mi-chip" data-q="Diwali festive season India ecommerce revenue Flipkart Amazon">🪔 Festive Season</button>
+                            <button class="hub-analyze-chip mi-chip" data-q="Sensex BSE NSE India market performance 2026">📊 Sensex Analysis</button>
+                            <button class="hub-analyze-chip mi-chip" data-q="Flipkart Amazon India competitor strategy market share">🏆 Competitor Intel</button>
+                            <button class="hub-analyze-chip mi-chip" data-q="India fintech startup funding revenue 2026">💳 Fintech India</button>
+                        </div>
+                    </div>
+                    <div id="hub-analyze-results" style="display:none"></div>
+                </div>
+
+                <!-- DOMAIN TABS MODE -->
+                <div id="hub-domains-panel" style="display:none">
+                    <div class="domain-tabs-bar">
+                        <button class="domain-tab active" data-domain="ecommerce" onclick="switchDomainTab('ecommerce',this)">🛒 E-commerce</button>
+                        <button class="domain-tab" data-domain="stock" onclick="switchDomainTab('stock',this)">📈 Stock / Sensex</button>
+                        <button class="domain-tab" data-domain="sentiment" onclick="switchDomainTab('sentiment',this)">💬 Consumer Sentiment</button>
+                        <button class="domain-tab" data-domain="social" onclick="switchDomainTab('social',this)">📡 Social Signals</button>
+                        <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+                            <input type="text" id="domain-query-input" class="ctx-ai-input" placeholder="Optional: refine query…" style="max-width:220px">
+                            <button class="btn primary-btn" id="domain-refresh-btn" onclick="refreshDomainTab()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        </div>
+                    </div>
+                    <div id="domain-tab-content">
+                        <div style="padding:48px;text-align:center;color:#7e8299"><i class="fas fa-layer-group" style="font-size:2rem;color:#e4e6ef;display:block;margin-bottom:12px"></i>Select a domain tab to load live intelligence</div>
+                    </div>
+                </div>
+
+            </div><!-- end hub page -->
+
+        </div><!-- end pages-container -->
+    </main>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-overlay" id="modal-add-customer">
+    <div class="modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-user-plus" style="color:#3699ff"></i> Add New Customer</h3>
+            <button class="icon-btn" onclick="closeModal('modal-add-customer')" style="border:none;background:#f4f6f9"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-msg" id="add-customer-msg" style="display:none"></div>
+            <div class="form-grid">
+                <div class="form-group"><label>Full Name *</label><input type="text" id="c-name" placeholder="e.g. Rahul Sharma"></div>
+                <div class="form-group"><label>Email</label><input type="email" id="c-email" placeholder="rahul@company.com"></div>
+                <div class="form-group"><label>Phone</label><input type="tel" id="c-phone" placeholder="+91 98XXXXXXXX"></div>
+                <div class="form-group"><label>Industry</label><input type="text" id="c-industry" placeholder="Technology, Manufacturing…"></div>
+                <div class="form-group"><label>City *</label><input type="text" id="c-city" placeholder="Mumbai, Bengaluru…"></div>
+                <div class="form-group"><label>State *</label>
+                    <select id="c-state"><option value="">Select State</option><option>Maharashtra</option><option>Karnataka</option><option>Delhi</option><option>West Bengal</option><option>Tamil Nadu</option><option>Gujarat</option><option>Rajasthan</option><option>Punjab</option><option>Telangana</option><option>Uttar Pradesh</option></select>
+                </div>
+                <div class="form-group"><label>Segment</label>
+                    <select id="c-segment"><option value="Enterprise">Enterprise</option><option value="SME">SME</option><option value="Mid-Market">Mid-Market</option><option value="Micro">Micro</option></select>
+                </div>
+                <div class="form-group"><label>Annual Revenue (₹ Lakhs)</label><input type="number" id="c-revenue" placeholder="e.g. 125.5"></div>
+                <div class="form-group"><label>Status</label>
+                    <select id="c-status"><option value="Active">Active</option><option value="Prospect">Prospect</option><option value="Dormant">Dormant</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn secondary-btn" onclick="closeModal('modal-add-customer')">Cancel</button>
+            <button class="btn primary-btn" id="submit-customer-btn" onclick="submitAddCustomer()"><i class="fas fa-save"></i> Save Customer</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-deal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-handshake" style="color:#8950fc"></i> Add New Deal</h3>
+            <button class="icon-btn" onclick="closeModal('modal-add-deal')" style="border:none;background:#f4f6f9"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-msg" id="add-deal-msg" style="display:none"></div>
+            <div class="form-grid">
+                <div class="form-group"><label>Deal Title *</label><input type="text" id="d-title" placeholder="e.g. Tata Digital ERP Upgrade"></div>
+                <div class="form-group"><label>Customer Name *</label><input type="text" id="d-customer" placeholder="Company or individual name"></div>
+                <div class="form-group"><label>Deal Value (₹)</label><input type="number" id="d-value" placeholder="e.g. 450000"></div>
+                <div class="form-group"><label>Stage</label>
+                    <select id="d-stage"><option>Lead</option><option>Qualified</option><option>Proposal</option><option>Negotiation</option><option>Closed Won</option></select>
+                </div>
+                <div class="form-group"><label>City</label><input type="text" id="d-city" placeholder="Mumbai, Delhi…"></div>
+                <div class="form-group"><label>State</label>
+                    <select id="d-state"><option value="">Select State</option><option>Maharashtra</option><option>Karnataka</option><option>Delhi</option><option>West Bengal</option><option>Tamil Nadu</option><option>Gujarat</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn secondary-btn" onclick="closeModal('modal-add-deal')">Cancel</button>
+            <button class="btn primary-btn" id="submit-deal-btn" onclick="submitAddDeal()"><i class="fas fa-save"></i> Add to Pipeline</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js?v=2.6"></script>
+</body>
+</html>
