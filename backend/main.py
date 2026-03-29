@@ -19,7 +19,7 @@ from agents.router import build_adaptive_crm
 from agents.analyst import run_full_analysis
 from tools.web_tools import web_search_structured
 
-DB_PATH = "/home/vinay/Downloads/archive/backend/data/crm.sqlite"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "crm.sqlite")
 
 app = FastAPI(title="Adaptive Groq CRM (India Edition)", version="1.3.0")
 
@@ -848,8 +848,8 @@ async def customer_intelligence(req: CustomerIntelRequest):
         if hit:
             d = json.loads(hit); d["cached"] = True; return d
 
-    # Live search query about the customer's context
-    search_q = f"{req.industry} customer sentiment complaints India {req.city} 2026"
+    # Personalized search query for the specific customer + context
+    search_q = f"{req.name} business signals {req.industry} {req.city} 2026 sentiment risk"
     try:
         search_res = web_search_structured(search_q)
         ai_summary = search_res.get("ai_summary", "")
@@ -869,7 +869,9 @@ CUSTOMER:
 - City: {req.city}, {req.state}
 - Segment: {req.segment}
 - Annual Revenue: ₹{req.annual_revenue}L
+- Profile Signature: {req.name}_{req.annual_revenue}_{req.segment[:2]}
 
+Generate a highly specific, unique intelligence report for this customer.
 LIVE MARKET CONTEXT (from web search):
 {ai_summary}
 

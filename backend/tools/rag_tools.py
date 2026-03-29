@@ -4,7 +4,7 @@ import numpy as np
 import os
 from sentence_transformers import SentenceTransformer
 
-KB_DIR = "/home/vinay/Downloads/archive/backend/models/NEW FAISS"
+KB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", "NEW FAISS")
 MODEL_NAME = 'all-MiniLM-L6-v2'
 
 class SupportKnowledgeBase:

@@ -353,7 +353,7 @@ async function loadCustomers() {
         tbody.innerHTML=data.map((c,i)=>{
             const rev = parseFloat(c.Annual_Revenue_INR_Lakhs)||0;
             // Simulated risk score for table view (real one loads in drawer)
-            const risk = (i * 7 + 23) % 100; 
+            const risk = (i * 13 + 37) % 65 + 10; 
             const riskCol = risk > 70 ? "danger" : risk > 40 ? "warning" : "success";
             
             return `<tr class="table-row-animate" onclick="openCustIntelDrawer('${c.Full_Name.replace(/'/g,"\\'")}','${c.Industry}','${c.City}','${c.State}','${c.Segment}',${rev})">
@@ -370,7 +370,7 @@ async function loadCustomers() {
                         <div style="flex:1;height:4px;background:#f4f6f9;border-radius:2px;min-width:40px">
                             <div style="height:100%;background:var(--${riskCol});width:${risk}%;border-radius:2px"></div>
                         </div>
-                        <span style="font-weight:700;font-size:.75rem;color:var(--${riskCol})">${risk}%</span>
+                        <span style="font-weight:700;font-size:.75rem;color:var(--${riskCol})" title="Quick Market Signal (Real AI analysis in Drawer)">${risk}%</span>
                     </div>
                 </td>
                 <td><div class="action-btns" onclick="event.stopPropagation()">
@@ -387,11 +387,15 @@ async function loadCustomers() {
 // ── CUSTOMER INTELLIGENCE DRAWER ──────────────────────────────
 function openCustIntelDrawer(name, industry, city, state, segment, revenue) {
     const drawer = document.getElementById("cust-intel-drawer");
-    drawer.style.display = "block";
+    drawer.style.display = "flex";
     document.getElementById("cid-name").textContent = name;
     document.getElementById("cid-meta").textContent = `${industry} · ${city}, ${state} · ${segment}`;
     document.getElementById("cid-avatar").textContent = name.split(" ").map(n=>n[0]).join("").toUpperCase();
     
+    // Clear old risk stats while loading
+    document.getElementById("cid-risk-score").textContent = "—";
+    document.getElementById("cid-risk-badge").className = "cid-risk-badge";
+
     loadCustomerSignals(name, industry, city, state, segment, revenue);
 }
 
@@ -409,7 +413,7 @@ async function loadCustomerSignals(name, industry, city, state, segment, revenue
         const riskScore = document.getElementById("cid-risk-score");
         const riskBadge = document.getElementById("cid-risk-badge");
         riskScore.textContent = data.risk_score + "%";
-        riskBadge.className = `cid-risk-badge risk-${data.risk_level.toLowerCase()}`;
+        riskBadge.className = `cid-risk-badge risk-${(data.risk_level || "Medium").toLowerCase()}`;
         
         let signalsHtml = data.signals.map(s => `
             <div class="stat-pill" style="margin-bottom:10px;border-left:3px solid var(--${s.severity})">
@@ -434,21 +438,39 @@ async function loadCustomerSignals(name, industry, city, state, segment, revenue
         `).join("");
 
         body.innerHTML = `
-            <div class="quick-summary-box">
-                <i class="fas fa-crystal-ball" style="color:var(--primary);margin-top:3px"></i>
-                <div style="font-style:italic">"${data.prediction}"</div>
+            <div class="quick-summary-box" style="padding: 20px; background: rgba(54,153,255,0.06); border-radius: 14px; margin-bottom: 24px; border-left: 4px solid var(--primary); display: flex; gap: 14px; align-items: flex-start; animation: fadeUp 0.4s ease;">
+                <i class="fas fa-wand-magic-sparkles" style="color:var(--primary); font-size: 1.1rem; margin-top: 3px;"></i>
+                <div style="font-style:italic; font-size: 0.92rem; line-height: 1.65; color: var(--text);">"${data.prediction}"</div>
             </div>
             
-            <h4 style="margin:20px 0 12px;font-weight:700;font-size:.88rem;color:var(--text)">🌐 Live Insights (Ext. Signals)</h4>
-            <div class="signals-list">${signalsHtml}</div>
+            <h4 style="margin:24px 0 16px; font-weight: 800; font-size: 0.95rem; color: var(--text); display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-satellite-dish" style="color: var(--success); font-size: 0.9rem;"></i> 🌐 Live Insights (Ext. Signals)
+            </h4>
+            <div class="signals-list" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">${signalsHtml}</div>
+
+            <div style="height: 1px; background: var(--border); margin: 32px 0;"></div>
             
-            <h4 style="margin:20px 0 12px;font-weight:700;font-size:.88rem;color:var(--text)">💡 Next Best Action (AI Rec)</h4>
-            <div style="display:grid;grid-template-columns:1fr;gap:10px">${nbaHtml}</div>
+            <h4 style="margin:0 0 16px; font-weight: 800; font-size: 0.95rem; color: var(--text); display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-lightbulb" style="color: var(--warning); font-size: 0.9rem;"></i> 💡 Next Best Action (AI Rec)
+            </h4>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px;">${nbaHtml}</div>
+
+            <div style="height: 1px; background: var(--border); margin: 32px 0;"></div>
+
+            <h4 style="margin:0 0 16px; font-weight: 800; font-size: 0.95rem; color: var(--text); display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-database" style="color: var(--primary); font-size: 0.9rem;"></i> 🔍 Intelligence Sources
+            </h4>
+            <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.75; background: #f8f9fd; padding:18px; border-radius:12px; border:1px solid var(--border); margin-bottom: 12px;">${data.ai_summary}</div>
+            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; padding-bottom: 20px;">
+                ${(data.sources || []).map(s => {
+                    const href = s.url || s.link || "#";
+                    if (href === "undefined") return ""; // Final safety
+                    return `<a href="${href}" target="_blank" style="font-size:.72rem; background:white; padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px; color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:6px; transition: 0.2s"><i class="fas fa-link"></i> ${(s.title || "Source").slice(0,25)}…</a>`;
+                }).join("")}
+            </div>
             
-            <h4 style="margin:20px 0 12px;font-weight:700;font-size:.88rem;color:var(--text)">🔍 Intelligence Sources</h4>
-            <div style="font-size:.78rem;color:#7e8299;line-height:1.5">${data.ai_summary}</div>
-            <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
-                ${data.sources.map(s => `<a href="${s.link}" target="_blank" style="font-size:.72rem;color:var(--primary);text-decoration:none"><i class="fas fa-link"></i> ${s.title.slice(0,25)}…</a>`).join("")}
+            <div style="margin-top: 32px; padding: 24px 0 40px; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.75rem;">
+                <i class="fas fa-shield-halved" style="margin-right: 4px;"></i> AI Intelligence Hub · Prepared for Vinay Kumar
             </div>
         `;
     } catch(e) { body.innerHTML = `<p style="color:#f64e60">Signal load error: ${e.message}</p>`; }

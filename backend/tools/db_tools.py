@@ -3,7 +3,7 @@ from langchain_community.tools.sql_database.tool import QuerySQLDataBaseTool
 import os
 
 # DB Path configuration
-DB_PATH = "/home/vinay/Downloads/archive/backend/data/crm.sqlite"
+DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "crm.sqlite")
 db_uri = f"sqlite:///{DB_PATH}"
 
 # Connect SQL Toolkit
